@@ -40,16 +40,34 @@ function MenuButton({ open, onClick, light }: { open: boolean; onClick: () => vo
   );
 }
 
+// Di bar hijau: invert (hitam -> putih) + mix-blend-screen (latar putih JPEG jadi tembus pandang).
+function Brand({ onGreen }: { onGreen?: boolean }) {
+  return (
+    <a href="#" className="flex items-center gap-3">
+      <Image
+        src="/logo.jpeg"
+        alt=""
+        width={28}
+        height={31}
+        priority={!onGreen}
+        className={`h-[31px] w-[28px] shrink-0 object-contain ${
+          onGreen ? "invert mix-blend-screen" : "mix-blend-multiply"
+        }`}
+      />
+      <span className="font-display text-base font-medium uppercase tracking-wide">{site.name}</span>
+    </a>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [whiteLogoOk, setWhiteLogoOk] = useState(true);
   const scrolledRef = useRef(false);
 
   // Setelah scroll melewati header putih, bar hijau muncul dan ikut menempel
   useEffect(() => {
     const onScroll = () => {
-      const next = window.scrollY > 140;
+      const next = window.scrollY > 80;
       if (next !== scrolledRef.current) {
         scrolledRef.current = next;
         setScrolled(next);
@@ -64,56 +82,37 @@ export default function Navbar() {
 
   return (
     <>
-      {/* HEADER PUTIH (posisi awal, ikut tergulung ke atas) */}
+      {/* HEADER PUTIH (posisi awal) — tinggi sama dengan bar hijau: h-12 / md:h-14 */}
       <header className="bg-white">
-        <div className="mx-auto max-w-6xl px-5 pb-2 pt-3 md:pt-4">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <a href="#" className="flex items-center gap-3">
-                <Image
-                  src="/images/logo.png"
-                  alt=""
-                  width={28}
-                  height={31}
-                  priority
-                  className="h-[31px] w-[28px] shrink-0 object-contain"
-                />
-                <span className="font-display text-base font-medium uppercase tracking-wide">
-                  {site.name}
-                </span>
-              </a>
-              <p className="mt-1.5 text-[11px] md:text-xs">
-                Toko Pakaian Muslim Keluarga di <b>Palembang</b>, baju muslim pria &amp; anak
-              </p>
-            </div>
+        <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-4 px-5 md:h-14">
+          <Brand />
 
-            <nav aria-label="Menu utama" className="hidden gap-8 pt-2 text-xs md:flex">
-              <NavLinks className="transition-colors hover:text-brand" />
-            </nav>
+          <nav aria-label="Menu utama" className="hidden gap-8 text-xs md:flex">
+            <NavLinks className="transition-colors hover:text-brand" />
+          </nav>
 
-            <MenuButton open={open && !scrolled} onClick={() => setOpen((o) => !o)} />
-          </div>
-
-          <AnimatePresence>
-            {open && !scrolled && (
-              <motion.nav
-                aria-label="Menu seluler"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden md:hidden"
-              >
-                <div className="mt-4 flex flex-col border-t border-neutral-200">
-                  <NavLinks onNavigate={close} className="border-b border-neutral-100 py-3.5 text-sm" />
-                </div>
-              </motion.nav>
-            )}
-          </AnimatePresence>
+          <MenuButton open={open && !scrolled} onClick={() => setOpen((o) => !o)} />
         </div>
+
+        <AnimatePresence>
+          {open && !scrolled && (
+            <motion.nav
+              aria-label="Menu seluler"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="overflow-hidden md:hidden"
+            >
+              <div className="mx-auto flex max-w-6xl flex-col border-t border-neutral-200 px-5 pb-2">
+                <NavLinks onNavigate={close} className="border-b border-neutral-100 py-3.5 text-sm" />
+              </div>
+            </motion.nav>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* BAR HIJAU (muncul saat di-scroll, menempel di atas) */}
+      {/* BAR HIJAU (muncul saat di-scroll, menempel di atas) — tinggi sama: h-12 / md:h-14 */}
       <AnimatePresence>
         {scrolled && (
           <motion.div
@@ -124,20 +123,8 @@ export default function Navbar() {
             transition={{ duration: 0.3, ease: "easeOut" }}
             className="fixed inset-x-0 top-0 z-50 bg-brand text-white shadow-lg"
           >
-            <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 md:py-4">
-              <a href="#" className="flex items-center gap-3">
-                <Image
-                  src={whiteLogoOk ? "/images/logo-white.png" : "/images/logo.png"}
-                  alt=""
-                  width={24}
-                  height={27}
-                  onError={() => setWhiteLogoOk(false)}
-                  className={`h-[27px] w-[24px] shrink-0 object-contain ${whiteLogoOk ? "" : "brightness-0 invert"}`}
-                />
-                <span className="font-display text-base font-medium uppercase tracking-wide">
-                  {site.name}
-                </span>
-              </a>
+            <div className="mx-auto flex h-12 max-w-6xl items-center justify-between gap-4 px-5 md:h-14">
+              <Brand onGreen />
 
               <nav aria-label="Menu utama (menempel)" className="hidden gap-8 text-xs md:flex">
                 <NavLinks className="transition-opacity hover:opacity-70" />
