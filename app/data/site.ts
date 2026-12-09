@@ -10,23 +10,20 @@ export const site = {
   address: ADDRESS,
   hours: "Setiap hari, 08.00 – 17.30 WIB",
 
-  // TODO: isi ID video YouTube. Contoh: dari https://youtu.be/ABC123xyz isi "ABC123xyz".
-  // Kalau dikosongkan, hero menampilkan kotak abu-abu dengan ikon play (seperti desain).
-  // Link: https://www.youtube.com/watch?v=3FxqBgSp2fA  ->  ID-nya adalah bagian setelah "v="
   youtubeId: "3FxqBgSp2fA",
 
-  shopee: "https://shopee.co.id/alghuroba.id", // TODO: ganti dengan link toko Shopee
-  tokopedia: "https://www.tokopedia.com/", // TODO: ganti dengan link toko Tokopedia
+  shopee: "https://shopee.co.id/alghuroba.id", 
+  tokopedia: "https://www.tokopedia.com/", 
 
   // "Kunjungi Toko Sekarang" membuka Google Maps
   mapsLink: MAPS_LINK,
   testimonialsLink: MAPS_LINK, // TODO: tombol "Cek Testimoni Lainnya" (ganti ke ulasan Google Maps/Shopee Anda)
 
   phoneDisplay: "+62 xxxxxx", // TODO: nomor telepon yang tampil di footer
-  instagramHandle: "@alghuroba.id", // TODO
-  instagram: "https://www.instagram.com/alghuroba.id", // TODO
-  shopeeHandle: "alghuroba.id", // TODO
-  tokopediaHandle: "alghuroba.id", // TODO
+  instagramHandle: "@alghuroba.id", 
+  instagram: "https://www.instagram.com/alghuroba.id", 
+  shopeeHandle: "alghuroba.id", 
+  tokopediaHandle: "alghuroba.id", 
   mapsEmbed: `https://maps.google.com/maps?q=${MAP_QUERY}&z=16&output=embed`,
 };
 
@@ -48,7 +45,6 @@ export const footerLinks = [
   { label: "FAQ", href: "#faq" },
 ];
 
-// CONTOH. Ganti dengan testimoni pelanggan yang sebenarnya.
 export const testimonials = [
   { name: "Muhammad Zaky", text: "Kualitas bahan bagus dan tempatnya bersih dan nyaman" },
   { name: "Dedy Irawan", text: "Alhamdulillah.. Pertama sekali mampir barang lengkap dan harga bersahabat" },
@@ -85,7 +81,6 @@ export const collections = [
   },
 ];
 
-// Section FAQ tidak ada di desain, tapi menu "FAQ" butuh tujuan. Isi dan ubah sesuai toko.
 export const faqs = [
   { q: "Di mana lokasi toko baju muslim Al-Ghuroba store di Palembang?", a: "Al-Ghuroba store berlokasi di Jl. Nias No.592, 26 Ilir D. I, Kec. Ilir Bar. I, Kota Palembang, Sumatera Selatan 30121."},
   { q: "Jam buka Al-Ghuroba store jam berapa?", a: "Toko buka setiap hari, pukul 08.00 - 17.30 WIB. Untuk hari libur dan hari besar, cek informasi terbaru lewat WhatsApp."},
