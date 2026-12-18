@@ -24,7 +24,7 @@ export default function CollectionCard({ title, desc, cta, images, message, inde
       whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(14,90,67,0.18)" }}
       className="group rounded-2xl bg-white p-4 shadow-md"
     >
-      <div className="relative aspect-square overflow-hidden rounded-lg bg-neutral-200">
+      <div className="relative aspect-[2/3] overflow-hidden rounded-lg bg-neutral-200">
         <ImageFader images={images} alt={title} index={index} />
       </div>
       <h3 className="mt-4 text-base font-semibold">{title}</h3>
