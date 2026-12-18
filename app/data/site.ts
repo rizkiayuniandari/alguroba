@@ -13,7 +13,7 @@ export const site = {
   youtubeId: "3FxqBgSp2fA",
 
   shopee: "https://shopee.co.id/alghuroba.id", 
-  tokopedia: "https://www.tokopedia.com/", 
+  tokopedia: "https://shopee.co.id/alghuroba.id", 
 
   // "Kunjungi Toko Sekarang" membuka Google Maps
   mapsLink: MAPS_LINK,
@@ -62,29 +62,55 @@ export const collections = [
     title: "Koleksi Pria",
     desc: "Koko, gamis pria, dan sarung untuk ibadah maupun acara.",
     cta: "Tanya Koleksi Pria",
-    image: "/images/koleksi-pria.jpg",
+    images: [
+      "/katalog-pria/Utama Jubah.jpg",
+      "/katalog-pria/2 Transisi Kemko.jpg",
+      "/katalog-pria/3 Kemko Closeup",
+      "/katalog-pria/4 Kurta.jpg",
+    ],
     message: "Halo Al Ghuroba, saya ingin tanya koleksi pria.",
+    chatTemplate:
+      "Assalamu'alaikum kak, saya tertarik dengan Koleksi Pria. Boleh dikirimkan katalog dan info harga terbaru? Terima kasih 🙏",
+    catalogLink: "https://drive.google.com/drive/folders/16ekkXdw_iTEKbbvZqoFUBoeIhf7NXn6T?usp=sharing",
   },
   {
     title: "Koleksi Anak",
     desc: "Pakaian dan set anak dengan bahan lembut, dan nyaman untuk bergerak.",
     cta: "Tanya Koleksi Anak",
-    image: "/images/koleksi-anak.jpg",
+    images: [
+      "/katalog-anak/Utama.jpg",
+      "/katalog-anak/2.jpg",
+      "/katalog-anak/3.jpg",
+      "/katalog-anak/4.jpg",
+      "/katalog-anak/5.jpg",
+    ],
     message: "Halo Al Ghuroba, saya ingin tanya koleksi anak.",
+    chatTemplate:
+      "Assalamu'alaikum kak, saya tertarik dengan Koleksi Anak. Boleh minta katalog, pilihan ukuran, dan harganya? Terima kasih 🙏",
+    catalogLink: "https://drive.google.com/drive/folders/1QUcrqao1a9-hr_Pm-YJVTCiZpGw28y4Y?usp=sharing",
   },
   {
     title: "Koleksi Couple",
     desc: "Satu model, dua ukuran. Cocok untuk salat berjamaah atau acara keluarga.",
     cta: "Tanya Koleksi Couple",
-    image: "/images/koleksi-couple.jpg",
+    // 4 foto yang berganti otomatis di kartu -> simpan di public/images/koleksi-couple/ (1.jpg sampai 4.jpg)
+    images: [
+      "/katalog-couple/Utama.jpg",
+      "/katalog-couple/2.jpg",
+      "/katalog-couple/3.jpg",
+      "/katalog-couple/4.jpg",
+    ],
     message: "Halo Al Ghuroba, saya ingin tanya koleksi couple.",
+    chatTemplate:
+      "Assalamu'alaikum kak, saya tertarik dengan Koleksi Couple Ayah dan Anak. Boleh minta katalog, pilihan model dan ukuran, serta harganya? Terima kasih 🙏",
+    catalogLink: "https://drive.google.com/drive/folders/1n1Kmahsl6ua7zg7ZQ0OjllCINZueOUWL?usp=sharing",
   },
 ];
 
 export const faqs = [
   { q: "Di mana lokasi toko baju muslim Al-Ghuroba store di Palembang?", a: "Al-Ghuroba store berlokasi di Jl. Nias No.592, 26 Ilir D. I, Kec. Ilir Bar. I, Kota Palembang, Sumatera Selatan 30121."},
   { q: "Jam buka Al-Ghuroba store jam berapa?", a: "Toko buka setiap hari, pukul 08.00 - 17.30 WIB. Untuk hari libur dan hari besar, cek informasi terbaru lewat WhatsApp."},
-  { q: "Apa saja koleksi busana muslim yang dijual di Al Ghuroba Store?", a: "Kami menjual busana muslim untuk pria, wanita, dan anak seperti, gamis, koko, hijab, mukena, baju muslim anak, terseedia dalam ukuran (S_XXL). Cocok juga untuk baju kompak keluarga."},
+  { q: "Apa saja koleksi busana muslim yang dijual di Al Ghuroba Store?", a: "Kami menjual busana muslim untuk pria, wanita, dan anak seperti, gamis, koko, hijab, mukena, baju muslim anak, terseedia dalam ukuran (S-XXL). Cocok juga untuk baju kompak keluarga."},
   { q: "Bagaimana cara memesan baju muslim di Al-Ghuroba Store?", a: "Tanya via WhatsApp, pesan di Shopee atau Tokopedia, atau datang langsung ke toko. Stok bisa berubah sewaktu-waktu, jadi konfirmasi dulu lewat WhatsApp sebelum berkunjung." },
   { q: "Metode pembayaran apa saja yang diterima?", a: "Kami menerima (transfer bank, e-wallet, QRIS, dan tunai di toko). Pembayaran di Shopee mengikuti metode yang tersedia di aplikasi." },
   { q: " Apakah Al Ghuroba Store melayani pengiriman ke luar Palembang, dan berapa lama sampainya?", a: "Ya, pesanan dikirim dari Palembang ke seluruh Indonesia lewat (JNE, J&T, dll). Pesanan dikemas dalam (1x24 jam), dengan estimasi tiba (1-2 hari untuk Sumatera Selatan, 2-5 hari untuk luar pulau)." },

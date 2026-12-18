@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { useReducedMotion } from "motion/react";
 
@@ -13,17 +13,40 @@ interface ImageFaderProps {
   interval?: number;
 }
 
-// Gambar berganti sendiri dengan efek pudar (fade), tanpa slide dan tanpa klik.
-export default function ImageFader({ images, alt, index = 0, interval = 3500 }: ImageFaderProps) {
+export default function ImageFader({
+  images,
+  alt,
+  index = 0,
+  interval = 3500,
+}: ImageFaderProps) {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();
 
+  const safeImages = useMemo(
+    () => (Array.isArray(images) ? images.filter(Boolean) : []),
+    [images]
+  );
+  const count = safeImages.length;
+
   useEffect(() => {
-    // Pengguna yang memilih "reduce motion" hanya melihat gambar pertama
-    if (reduceMotion || images.length < 2) return;
-    const timer = setInterval(() => setActive((a) => (a + 1) % images.length), interval + index * 600);
+    if (count < 2 || reduceMotion) {
+      setActive(0);
+      return;
+    }
+
+    const delay = Math.max(500, interval + index * 600);
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % count);
+    }, delay);
+
     return () => clearInterval(timer);
-  }, [reduceMotion, images.length, interval, index]);
+  }, [count, reduceMotion, interval, index]);
+
+  const activeIndex = count > 0 ? active % count : 0;
+
+  if (count === 0) {
+    return null;
+  }
 
   return (
     <div
@@ -31,15 +54,15 @@ export default function ImageFader({ images, alt, index = 0, interval = 3500 }: 
       aria-label={alt}
       className="absolute inset-0 transition-transform duration-700 group-hover:scale-105"
     >
-      {images.map((src, i) => (
+      {safeImages.map((src, i) => (
         <Image
-          key={src}
+          key={`${i}-${src}`}
           src={src}
           alt=""
           fill
           sizes="(min-width: 768px) 33vw, 100vw"
           className={`object-cover transition-opacity duration-1000 ${
-            i === active ? "opacity-100" : "opacity-0"
+            i === activeIndex ? "opacity-100" : "opacity-0"
           }`}
         />
       ))}
