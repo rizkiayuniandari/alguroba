@@ -1,4 +1,4 @@
-const WA_NUMBER = "628xxxxxxxxxx";
+const WA_NUMBER = "6282329303131";
 
 const ADDRESS =
   "Jl. Nias No.592, 26 Ilir D. I, Kec. Ilir Bar. I, Kota Palembang, Sumatera Selatan 30121";
@@ -19,7 +19,7 @@ export const site = {
   mapsLink: MAPS_LINK,
   testimonialsLink: MAPS_LINK, // TODO: tombol "Cek Testimoni Lainnya" (ganti ke ulasan Google Maps/Shopee Anda)
 
-  phoneDisplay: "+62 xxxxxx", // TODO: nomor telepon yang tampil di footer
+  phoneDisplay: "+6282329303131", // TODO: nomor telepon yang tampil di footer
   instagramHandle: "@alghuroba.id", 
   instagram: "https://www.instagram.com/alghuroba.id", 
   shopeeHandle: "alghuroba.id", 
