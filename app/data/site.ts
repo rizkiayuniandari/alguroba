@@ -31,10 +31,9 @@ export const waLink = (text?: string) =>
   `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export const navLinks = [
+  { label: "Tentang Kami", href: "#cara-belanja", external: false },
   { label: "Whatsapp", href: waLink(), external: true },
   { label: "Shopee", href: site.shopee, external: true },
-  { label: "Tokopedia", href: site.tokopedia, external: true },
-  { label: "Tentang Kami", href: "#cara-belanja", external: false }, // TODO: arahkan ke section "Tentang Kami" jika sudah ada
   { label: "Lokasi", href: "#lokasi", external: false },
   { label: "FAQ", href: "#faq", external: false },
 ];
