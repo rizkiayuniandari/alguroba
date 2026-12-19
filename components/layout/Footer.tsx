@@ -68,7 +68,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm text-neutral-700">
               {footerLinks.map((l) => (
                 <li key={l.label}>
-                  <SmartLink href={l.href} external={l.external} className={link}>
+                  <SmartLink href={l.href} className={link}>
                     {l.label}
                   </SmartLink>
                 </li>
