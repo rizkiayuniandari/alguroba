@@ -17,7 +17,7 @@ export default function ImageFader({
   images,
   alt,
   index = 0,
-  interval = 3500,
+  interval = 2500,
 }: ImageFaderProps) {
   const [active, setActive] = useState(0);
   const reduceMotion = useReducedMotion();

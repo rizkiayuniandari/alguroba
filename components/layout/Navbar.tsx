@@ -4,21 +4,22 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { FiMenu, FiX } from "react-icons/fi";
+import SmartLink from "@/components/ui/SmartLink";
 import { navLinks, site } from "@/app/data/site";
 
 function NavLinks({ onNavigate, className }: { onNavigate?: () => void; className: string }) {
   return (
     <>
       {navLinks.map((l) => (
-        <a
+        <SmartLink
           key={l.label}
           href={l.href}
+          external={l.external}
           onClick={onNavigate}
-          {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
           className={className}
         >
           {l.label}
-        </a>
+        </SmartLink>
       ))}
     </>
   );
@@ -43,7 +44,7 @@ function MenuButton({ open, onClick, light }: { open: boolean; onClick: () => vo
 // Di bar hijau: invert (hitam -> putih) + mix-blend-screen (latar putih JPEG jadi tembus pandang).
 function Brand({ onGreen }: { onGreen?: boolean }) {
   return (
-    <a href="#" className="flex items-center gap-3">
+    <SmartLink href="#" className="flex items-center gap-3">
       <Image
         src="/logo.jpeg"
         alt=""
@@ -55,7 +56,7 @@ function Brand({ onGreen }: { onGreen?: boolean }) {
         }`}
       />
       <span className="font-display text-base font-medium uppercase tracking-wide">{site.name}</span>
-    </a>
+    </SmartLink>
   );
 }
 

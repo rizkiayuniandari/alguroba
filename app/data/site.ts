@@ -31,7 +31,7 @@ export const waLink = (text?: string) =>
   `https://wa.me/${WA_NUMBER}${text ? `?text=${encodeURIComponent(text)}` : ""}`;
 
 export const navLinks = [
-  { label: "Tentang Kami", href: "#cara-belanja", external: false },
+  { label: "Tentang Kami", href: "/tentang-kami", external: false },
   { label: "Whatsapp", href: waLink(), external: true },
   { label: "Shopee", href: site.shopee, external: true },
   { label: "Lokasi", href: "#lokasi", external: false },
@@ -39,10 +39,19 @@ export const navLinks = [
 ];
 
 export const footerLinks = [
-  { label: "Tentang Kami", href: "#cara-belanja" },
+  { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "Testimoni", href: "#testimoni" },
   { label: "FAQ", href: "#faq" },
 ];
+
+export const aboutStore = {
+  title: "Tentang Kami",
+  paragraphs: [
+    "Al Ghuroba Store adalah toko fashion muslim di Palembang, Sumatera Selatan, yang berdiri sejak 14 September 2020. Kami hadir untuk memenuhi kebutuhan masyarakat akan busana muslim pria dan anak laki-laki dengan menghadirkan beragam pilihan pakaian yang memadukan kenyamanan, fungsionalitas, dan gaya modern. Koleksi kami mencakup berbagai produk fashion muslim, mulai dari jubah, kurta, baju koko, celana sirwal, peci, hingga perlengkapan muslim lainnya. Setiap koleksi dihadirkan untuk memberikan pilihan busana yang dapat menunjang penampilan muslim dalam berbagai aktivitas, baik untuk beribadah, kegiatan sehari-hari, maupun acara khusus.",
+    "Sebagai toko pakaian muslim pria di Palembang, Al Ghuroba Store berkomitmen menyediakan pilihan produk yang sesuai dengan kebutuhan dan preferensi pelanggan. Kami percaya bahwa busana muslim tidak hanya menjadi bagian dari penampilan, tetapi juga mencerminkan kenyamanan, kesederhanaan, dan identitas seorang muslim. Oleh karena itu, kami terus berupaya menghadirkan koleksi fashion muslim dengan beragam model dan pilihan yang relevan dengan perkembangan tren saat ini tanpa meninggalkan nilai-nilai berpakaian islami. Melalui pelayanan yang ramah serta kemudahan berbelanja secara langsung maupun online.",
+    "Al Ghuroba Store ingin menjadi salah satu destinasi terpecaya bagi masyarakat yang mencari abju muslim pria, jubah, kurt, dan perlengkapan fashion muslim di Palembang dan sekitarnya.",
+  ],
+};
 
 export const testimonials = [
   { name: "Muhammad Zaky", text: "Kualitas bahan bagus dan tempatnya bersih dan nyaman" },
@@ -64,7 +73,7 @@ export const collections = [
     images: [
       "/katalog-pria/Utama Jubah.jpg",
       "/katalog-pria/2 Transisi Kemko.jpg",
-      "/katalog-pria/3 Kemko Closeup",
+      "/katalog-pria/3 Kemko Closeup.jpg",
       "/katalog-pria/4 Kurta.jpg",
     ],
     message: "Halo Al Ghuroba, saya ingin tanya koleksi pria.",

@@ -3,7 +3,7 @@
 import type { ReactNode } from "react";
 import { motion } from "motion/react";
 
-type Variant = "primary" | "wa" | "shopee" | "tokopedia" | "outline";
+type Variant = "primary" | "wa" | "shopee" | "tokopedia" | "outline" | "blue";
 
 const styles: Record<Variant, string> = {
   primary: "bg-brand text-white hover:bg-brand-dark",
@@ -11,6 +11,7 @@ const styles: Record<Variant, string> = {
   shopee: "border border-shopee/70 bg-white text-neutral-900 hover:bg-orange-50",
   tokopedia: "border border-toped/70 bg-white text-neutral-900 hover:bg-green-50",
   outline: "border border-brand bg-transparent text-neutral-900 hover:bg-white",
+  blue: "bg-blue-500 text-white hover:bg-blue-600",
 };
 
 interface ButtonProps {
