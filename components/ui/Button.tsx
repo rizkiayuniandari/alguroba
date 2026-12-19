@@ -21,9 +21,10 @@ interface ButtonProps {
   icon?: ReactNode;
   full?: boolean;
   small?: boolean;
+  compact?: boolean;
 }
 
-export default function Button({ href, variant, children, icon, full, small }: ButtonProps) {
+export default function Button({ href, variant, children, icon, full, small, compact }: ButtonProps) {
   return (
     <motion.a
       href={href}
@@ -33,7 +34,7 @@ export default function Button({ href, variant, children, icon, full, small }: B
       whileTap={{ scale: 0.97 }}
       transition={{ type: "spring", stiffness: 400, damping: 22 }}
       className={`inline-flex items-center justify-center gap-2.5 rounded-lg font-medium transition-colors ${
-        small ? "px-5 py-2.5 text-xs" : "px-6 py-3.5 text-sm"
+        small || compact ? "px-5 py-2.5 text-xs" : "px-6 py-3.5 text-sm"
       } ${styles[variant]} ${full ? "w-full" : ""}`}
     >
       {icon}
